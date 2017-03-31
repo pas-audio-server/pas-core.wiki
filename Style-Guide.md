@@ -13,7 +13,7 @@ As per _Dijkstra_ in "goto Considered Harmful"
 
 # Points of return / function exits
 
-Should be kept to one. At the bottom. See "Use of gotos."
+Should be kept to one. At the bottom. See "Use of goto."
 
 # Indenting
 
@@ -36,8 +36,22 @@ The preferred style is the brace-on-newline style:
     {
     }
 
-# Function declarations, commas and reference / pointers
+# Function declarations, commas and references / pointers
 
     type NameOfFunction(type arg1, type * arg2, type & arg3)
+
+# Variable and function naming
+
+Nothing extraordinary here.
+
+Functions begin with caps. Variables don't. 
+
+Functions are camel backed. **No exceptions.**
+
+Variables should be words_split_with_underscores. However, if you're the first author of a file you can choose a different style. Second or later contributors **must** follow the variable naming style found in the file.
+
+Constants ought to be ALL CAPS but not always. If they are shared between functions or methods, they should be ALL CAPS.
+
+
 
 # end of document
