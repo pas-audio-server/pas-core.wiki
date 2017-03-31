@@ -11,4 +11,28 @@ As per _Dijkstra_ in "goto Considered Harmful"
 
 > In [2] Guiseppe Jacopini seems to have proved the (logical) superfluousness of the go to statement. The exercise to translate an arbitrary flow diagram more or less mechanically into a jump-less one, however, is not to be recommended. Then the resulting flow diagram cannot be expected to be more transparent than the original one.
 
+# Indenting
+
+Tab stops set at 4. **No Exceptions**
+
+# Braces
+
+Whoever adds to a source file must adhere to the bracing style already present in that file.
+
+The preferred style is the brace-on-newline style:
+`if (bool)`
+`{`
+`}`
+`else`
+`{`
+`}`
+
+`while (bool)`
+`{`
+`}`
+
+# Function declarations, commas and reference / pointers
+
+`type NameOfFunction(type arg1, type * arg2, type & arg3)`
+
 # end of document
