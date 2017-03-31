@@ -11,6 +11,10 @@ As per _Dijkstra_ in "goto Considered Harmful"
 
 > In [2] Guiseppe Jacopini seems to have proved the (logical) superfluousness of the go to statement. The exercise to translate an arbitrary flow diagram more or less mechanically into a jump-less one, however, is not to be recommended. Then the resulting flow diagram cannot be expected to be more transparent than the original one.
 
+# Points of return / function exits
+
+Should be kept to one. At the bottom.
+
 # Indenting
 
 Tab stops set at 4. **No Exceptions**
