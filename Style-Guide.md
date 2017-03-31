@@ -20,19 +20,20 @@ Tab stops set at 4. **No Exceptions**
 Whoever adds to a source file must adhere to the bracing style already present in that file.
 
 The preferred style is the brace-on-newline style:
-`if (bool)`
-`{`
-`}`
-`else`
-`{`
-`}`
 
-`while (bool)`
-`{`
-`}`
+    if (bool)
+    {
+    }
+    else
+    {
+    }
+
+    while (bool)
+    {
+    }
 
 # Function declarations, commas and reference / pointers
 
-`type NameOfFunction(type arg1, type * arg2, type & arg3)`
+    type NameOfFunction(type arg1, type * arg2, type & arg3)
 
 # end of document
