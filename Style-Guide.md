@@ -13,7 +13,7 @@ As per _Dijkstra_ in "goto Considered Harmful"
 
 # Points of return / function exits
 
-Should be kept to one. At the bottom.
+Should be kept to one. At the bottom. See "Use of gotos."
 
 # Indenting
 
