@@ -1,0 +1,1 @@
+pas is Copyright &#169; 2017 by Perry Kivolowitz - see license
