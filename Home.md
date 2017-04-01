@@ -10,7 +10,7 @@ pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/product
 
 pas is being developed with an [audioengine D3](http://audioengineusa.com/Store/D3-24-Bit-DAC) DAC.
 
-# Milestones
+# Blog
 
 ### 3/31/17
 
