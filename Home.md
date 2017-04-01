@@ -22,3 +22,13 @@ After 2 or 3 part-time days of development, I am pleased with progress. There ex
 - a test harness for decoding dozens of audio formats **and** playing audio through pulse.
 
 Tomorrow I'll add my own threaded double buffering to bury latency induced by reading non-local files.
+
+### 4/1/17
+
+No April Fool's joke - double buffered audio is possibly done (possible). At this moment, the test code is playing a flac version of The Doors "The End" in the background from over my network to my NAS. No gaps or other underruns noticed yet.
+
+Next up is to shift back to the database code. I'm not yet populating the database with tracks after enumerating them. Enumeration will be asynchronous so that I might be able to see the number of tracks increase as media is discovered. This ought to be the first usage of the command line test client.
+
+The next step after that is likely to be adding some dummy test play commands - perhaps sqlite has a random row select.... SO says:
+`SELECT * FROM table ORDER BY RANDOM() LIMIT X`
+should work.
