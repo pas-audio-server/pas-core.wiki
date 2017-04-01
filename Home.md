@@ -32,3 +32,5 @@ Next up is to shift back to the database code. I'm not yet populating the databa
 The next step after that is likely to be adding some dummy test play commands - perhaps sqlite has a random row select.... SO says:
 `SELECT * FROM table ORDER BY RANDOM() LIMIT X`
 should work.
+
+update: Just ran 6 instances of pas at once on different flac's from the NAS. All of them rendered without hiccup. Very promising.
