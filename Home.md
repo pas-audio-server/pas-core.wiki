@@ -38,3 +38,7 @@ The next step after that is likely to be adding some dummy test play commands - 
 should work.
 
 update: Just ran 6 instances of pas at once on different flac's from the NAS. All of them rendered without hiccup. Very promising.
+
+update: Found and fixed two bugs. First allowed the back buffer to be overwritten the first time through the play loop. Second, I did not account for the potential for data to arrive in non-multiple of six bytes (24 bit samples * 2 channels). Reading fewer bytes at a time allows the conversion to stay far ahead so all reads return the exact number of bytes requested.
+
+Think I've done enough on this today. Finger tips hurt. With a bad back, all of this code is being written laying flat. Normal finger pad typing is difficult and most keys are struck with only one hand. Getting old sucks.
