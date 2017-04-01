@@ -6,7 +6,7 @@ See the pas [[to do]].
 
 # Milestones
 
-## 3/31/17
+### 3/31/17
 
 After 2 or 3 part-time days of development, I am pleased with progress. There exists:
 
