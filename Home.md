@@ -4,6 +4,12 @@ See the pas [[style guide]].
 
 See the pas [[to do]].
 
+# Colophon
+
+pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825).
+
+pas is being developed with an [audioengine D3](http://audioengineusa.com/Store/D3-24-Bit-DAC) DAC.
+
 # Milestones
 
 ### 3/31/17
