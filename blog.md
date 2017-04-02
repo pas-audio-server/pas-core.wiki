@@ -1,5 +1,3 @@
-# Blog
-
 ### 4/2/17
 
 I am extracting tags from media using ffprobe via pipe. The tags are going into a tag -> value map which will be persisted in the database.
