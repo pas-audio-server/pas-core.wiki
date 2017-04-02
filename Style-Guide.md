@@ -38,3 +38,5 @@ Functions are camel back. **No exceptions.**
 Variables should be words_split_with_underscores. However, if you're the first author of a file you can choose a different style. Second or later contributors **must** follow the variable naming style found in the file.
 
 Constants ought to be ALL CAPS but not always. If they are shared between functions or methods, they should be ALL CAPS.
+
+**Use descriptive variable and function names. Typing is finite. Debugging is not.**
