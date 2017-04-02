@@ -1,3 +1,7 @@
+## RETURN VALUES SHOULD BE CHECKED
+
+If it at all matters, do it!
+
 ## Points of return / function exits
 
 Should be kept to one. At the bottom.
