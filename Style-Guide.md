@@ -1,5 +1,3 @@
-&nbsp;
-
 ## Points of return / function exits
 
 Should be kept to one. At the bottom.
