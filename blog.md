@@ -11,6 +11,26 @@ Next up:
 
 Merging the tag extraction prototype into pas. Now... cleaning my office and taking out the recyclables.
 
+Update: 
+
+Office got cleaned. Recyclables still here. :(
+
+Tag extraction and database insert is complete. I am using prepared statements for robustness so as to prevent the equivalent of a SQL injection via file names. Performance is *not* wonderful. sqlite reports busy **a lot**.
+I am not sure where the bottleneck is.
+
+It isn't:
+- The NAS - it barely breaks a sweat.
+- The network - same.
+
+It could be:
+- sqlite poor locking strategies.
+- Poor I/O performance (but storage is on eMMC).
+- Use of prepared statements.
+
+It could also be I am expecting  too much.
+
+I am extracting tag metadata and writing to sqlite at about 20 flac or mp3 files per second over the network.
+
 ### 4/1/17
 
 No April Fool's joke - double buffered audio is possibly done (possible). At this moment, the test code is playing a flac version of The Doors "The End" in the background from over my network to my NAS. No gaps or other underruns noticed yet.
