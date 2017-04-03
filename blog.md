@@ -1,3 +1,7 @@
+### 4/3/17
+
+Today the server spoke to the simple text-based client in a two way conversion for the first time. The client asked for the current track count and the server replied with the correct number. More to come later today, I expect. BTW - the number was 10917.
+
 ### 4/2/17
 
 I am extracting tags from media using ffprobe via pipe. The tags are going into a tag -> value map which will be persisted in the database.
