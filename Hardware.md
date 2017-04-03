@@ -5,3 +5,7 @@ pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/product
 pas is being developed with an [audioengine D3](http://audioengineusa.com/Store/D3-24-Bit-DAC) DAC.
 
 ![D3](http://audioengineusa.com/core/media/media.nl?id=4184&c=1170289&h=6f1c26a61660f0112f96)
+
+Multi-stream support to be tested with a [DragonFly Black](http://www.audioquest.com/dragonfly-series/#features).
+
+![DragonFly Black](http://www.audioquest.com/wp-content/uploads/2016/04/df-main-1.png)
