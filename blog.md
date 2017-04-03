@@ -29,12 +29,17 @@ It could be:
 
 It could also be I am expecting  too much.
 
-I am extracting tag metadata and writing to sqlite at about 20 flac or mp3 files per second over the network.
+I am extracting tag metadata and writing to sqlite at about 20 flac or mp3 files per second over the network. Actually, this isn't bad. I **AM** surprised at what appears to be lock contention in sqlite. Must be table level locking 👎.
 
 Update:
 
-The way I'm spinning off media discovery tasks was a *bad idea*. Using this breadth first approach, as the number of subtrees dwindle, the number of threads dwindle until only one or two remain exploring the deepest subtrees. I will
-rewrite this to have all threads pull from a traditional "work list."
+The way I'm spinning off media discovery tasks was a *bad idea*. 
+
+Using this breadth first approach, as the number of subtrees dwindle, the number of threads dwindle until only one or two remain exploring the deepest subtrees. I will have to rewrite this to have all threads pull from a traditional "work list."
+
+Next task is to rewrite the threading for media discovery to be tradition "work list."
+
+Then, it's time to circle back to the networking code to wire up an actual "client manager" that will hear input from a user.
 
 ### 4/1/17
 
