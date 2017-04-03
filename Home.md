@@ -6,5 +6,5 @@ The intended use of pass is to drive multiple amplifiers in a multi-zone audio i
 
 See the pas [[style guide]].
 
-See the pas [[to do]].
+See the pass development [[blog]].
 
