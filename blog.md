@@ -31,6 +31,11 @@ It could also be I am expecting  too much.
 
 I am extracting tag metadata and writing to sqlite at about 20 flac or mp3 files per second over the network.
 
+Update:
+
+The way I'm spinning off media discovery tasks was a *bad idea*. Using this breadth first approach, as the number of subtrees dwindle, the number of threads dwindle until only one or two remain exploring the deepest subtrees. I will
+rewrite this to have all threads pull from a traditional "work list."
+
 ### 4/1/17
 
 No April Fool's joke - double buffered audio is possibly done (possible). At this moment, the test code is playing a flac version of The Doors "The End" in the background from over my network to my NAS. No gaps or other underruns noticed yet.
