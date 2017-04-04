@@ -4,6 +4,9 @@ Today the server spoke to the simple text-based client in a two way conversion f
 
 Update: Holy shit slqite from C sucks. I just checked out the MySQL C++ connector. Only took me seconds to realize it's so much easier to use it justifies refactoring the DB component. That's what I get for assuming other people who think highly of sqlite...
  
+Update: Replaced sqlite with mysql c++. Ahhhhhh. Doing so reduced the amount of code in db_component by two thirds and has increased concurrency. I recall sqlite from C# to be nice but from C it blows chunks, as a friend from grad school used to say. Now he's a TV network infrastructure guy or something. 
+
+Picked up Navicat for the Mac, version 11. I used version 7 on Windows. It still sucks. Life is too short for shitty UI's.
 
 ### 4/2/17
 
