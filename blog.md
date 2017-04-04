@@ -1,3 +1,31 @@
+### 4/4/17
+
+Rewrote the media discovery code this morning. Now, it will build a vector of all folders. The invoke OpenMP on each folder. Each thread adds all the permitted files in itself to the database. 
+
+There is something strange with the last few tracks - I noticed this with the previous version as well. The last few get amazingly slow. Eight threads are present in pas so OpenMP hasn't collected the zombies. There is only one ffprobe running and it's super slow. The time between ffprobes is amazingly long. I have reviewed the DB code and am closing connections properly per folder. Threading is up to OpenMP. The only ideas I have are:
+
+1. Somehow there is some processor affinity taking place sending with the little processors lagging behind (why would only one run?).
+2. The NAS is slowing way down. Why would only one run?
+3. I'm running out of process table slots and am waiting for available ones. Don't think so.
+4. I am running out of DB connections, but I'm freeing them correctly.
+5. Here's an idea I just thought of.... The time it takes to take down a TCP connection could be several seconds. This is in the database connector though. Why wouldn't they take care of this? And why would only one run?
+6. There's something wrong with the files in question. Unlikely and why would only one run?
+
+I am going to put this aside for now as rebuilding the database isn't something that's a high priority at the moment. I want the audio code integrated so I can play tracks!
+
+Here's snippet of output from the terminal-based client. I am searching for tracks who title begins with "End". Currently there is a SQL Injection vulnerability in the Pattern:
+
+> Command: se  
+> Column: title  
+> Pattern (no spaces): End%  
+> 4108	Doors	End of the Night	The Doors [1967]  	
+> 9188	The Doors	End of the Night	The Doors	Pop/Rock  
+> 6190	Vangelis	End Titles from "Bladerunner"	Themes	  
+> 459	André Previn	End Titles* (Instrumental)	My Fair Lady Soundtrack	Soundtracks  
+> 10463	André Previn	End Titles* (Instrumental)	My Fair Lady Soundtrack	Soundtracks  
+> 8982	The Beach Boys	Endless Harmony (from 'Keepin	Endless Harmony Soundtrack	Other  
+> Command:  
+
 ### 4/3/17
 
 Today the server spoke to the simple text-based client in a two way conversion for the first time. The client asked for the current track count and the server replied with the correct number. More to come later today, I expect. BTW - the number was 10917.
