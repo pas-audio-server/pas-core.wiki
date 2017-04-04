@@ -6,8 +6,12 @@ Update: Holy shit slqite from C sucks. I just checked out the MySQL C++ connecto
  
 Update: Replaced sqlite with mysql c++. Ahhhhhh. Doing so reduced the amount of code in db_component by two thirds and has increased concurrency. I recall sqlite from C# to be nice but from C it blows chunks, as a friend from grad school used to say. Now he's a TV network infrastructure guy or something. 
 
-Picked up Navicat for the Mac, version 11. I used version 7 on Windows. It still sucks. Life is too short for shitty UI's.
+Picked up Navicat for the Mac, version 11. I used version 7 on Windows. It still sucks.
 
+Update: mysql c++ comparatively rocks. A primitive pattern-based search on any field in a track is running between text-based client and server.
+
+Tomorrow, put audio into the server and play some music on command!
+ 
 ### 4/2/17
 
 I am extracting tags from media using ffprobe via pipe. The tags are going into a tag -> value map which will be persisted in the database.
