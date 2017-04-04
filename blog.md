@@ -1,5 +1,7 @@
 ### 4/4/17
 
+Looked at some high end audio servers in the multi-thousand dollar range. They don't support multiple streams. Why are they worth the money - just for the DACs? Spend a few hundred on DACs for pas and spend one tenth the money and get multiple concurrent streams. WTF?
+
 Rewrote the media discovery code this morning. Now, it will build a vector of all folders. The invoke OpenMP on each folder. Each thread adds all the permitted files in itself to the database. 
 
 There is something strange with the last few tracks - I noticed this with the previous version as well. The last few get amazingly slow. Eight threads are present in pas so OpenMP hasn't collected the zombies. There is only one ffprobe running and it's super slow. The time between ffprobes is amazingly long. I have reviewed the DB code and am closing connections properly per folder. Threading is up to OpenMP. The only ideas I have are:
