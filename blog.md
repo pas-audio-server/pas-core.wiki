@@ -2,6 +2,9 @@
 
 Today the server spoke to the simple text-based client in a two way conversion for the first time. The client asked for the current track count and the server replied with the correct number. More to come later today, I expect. BTW - the number was 10917.
 
+Update: Holy shit slqite from C sucks. I just checked out the MySQL C++ connector. Only took me seconds to realize it's so much easier to use it justifies refactoring the DB component. That's what I get for assuming other people who think highly of sqlite...
+ 
+
 ### 4/2/17
 
 I am extracting tags from media using ffprobe via pipe. The tags are going into a tag -> value map which will be persisted in the database.
