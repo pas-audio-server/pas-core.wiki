@@ -28,17 +28,23 @@ Here's snippet of output from the terminal-based client. I am searching for trac
 > 8982	The Beach Boys	Endless Harmony (from 'Keepin	Endless Harmony Soundtrack	Other  
 > Command:  
 
+*Update:* Stubs for the audio component have been needed.
+
+The network manager is already multi-threaded accepting connections and farming them out to their own thread.
+
+This thread is the logical place to spin off the audio playing thread. The network connection thread will loop over messages coming from an external client. It will service those that it can, directly. It launches the audio managing thread and exchanges data with it via shared memory guarded by mutexes. That's my current thinking, anyway.
+
 ### 4/3/17
 
 Today the server spoke to the simple text-based client in a two way conversion for the first time. The client asked for the current track count and the server replied with the correct number. More to come later today, I expect. BTW - the number was 10917.
 
-Update: Holy shit slqite from C sucks. I just checked out the MySQL C++ connector. Only took me seconds to realize it's so much easier to use it justifies refactoring the DB component. That's what I get for assuming other people who think highly of sqlite...
+*Update:* Holy shit slqite from C sucks. I just checked out the MySQL C++ connector. Only took me seconds to realize it's so much easier to use it justifies refactoring the DB component. That's what I get for assuming other people who think highly of sqlite...
  
-Update: Replaced sqlite with mysql c++. Ahhhhhh. Doing so reduced the amount of code in db_component by two thirds and has increased concurrency. I recall sqlite from C# to be nice but from C it blows chunks, as a friend from grad school used to say. Now he's a TV network infrastructure guy or something. 
+*Update:* Replaced sqlite with mysql c++. Ahhhhhh. Doing so reduced the amount of code in db_component by two thirds and has increased concurrency. I recall sqlite from C# to be nice but from C it blows chunks, as a friend from grad school used to say. Now he's a TV network infrastructure guy or something. 
 
 Picked up Navicat for the Mac, version 11. I used version 7 on Windows. It still sucks.
 
-Update: mysql c++ comparatively rocks. A primitive pattern-based search on any field in a track is running between text-based client and server.
+*Update:* mysql c++ comparatively rocks. A primitive pattern-based search on any field in a track is running between text-based client and server.
 
 Tomorrow, put audio into the server and play some music on command!
  
@@ -55,9 +61,7 @@ Next up:
 
 Merging the tag extraction prototype into pas. Now... cleaning my office and taking out the recyclables.
 
-Update: 
-
-Office got cleaned. Recyclables still here. :(
+*Update:* Office got cleaned. Recyclables still here. :(
 
 Tag extraction and database insert is complete. I am using prepared statements for robustness so as to prevent the equivalent of a SQL injection via file names. Performance is *not* wonderful. sqlite reports busy **a lot**.
 I am not sure where the bottleneck is.
@@ -75,15 +79,15 @@ It could also be I am expecting  too much.
 
 I am extracting tag metadata and writing to sqlite at about 20 flac or mp3 files per second over the network. Actually, this isn't bad. I **AM** surprised at what appears to be lock contention in sqlite. Must be table level locking 👎.
 
-Update:
-
-The way I'm spinning off media discovery tasks was a *bad idea*. 
+*Update:* The way I'm spinning off media discovery tasks was a *bad idea*. 
 
 Using this breadth first approach, as the number of subtrees dwindle, the number of threads dwindle until only one or two remain exploring the deepest subtrees. I will have to rewrite this to have all threads pull from a traditional "work list."
 
 Next task is to rewrite the threading for media discovery to be tradition "work list."
 
 Then, it's time to circle back to the networking code to wire up an actual "client manager" that will hear input from a user.
+
+*Update from 4/4/17* I did rewrite the discovery code to be work-unit oriented. The last few tracks **still** go ponderously slowly without any apparent explanation (as yet).
 
 ### 4/1/17
 
@@ -95,9 +99,9 @@ The next step after that is likely to be adding some dummy test play commands - 
 `SELECT * FROM table ORDER BY RANDOM() LIMIT X`
 should work.
 
-update: Just ran 6 instances of pas at once on different flac's from the NAS. All of them rendered without hiccup. Very promising.
+*Update:* Just ran 6 instances of pas at once on different flac's from the NAS. All of them rendered without hiccup. Very promising.
 
-update: Found and fixed two bugs. First allowed the back buffer to be overwritten the first time through the play loop. Second, I did not account for the potential for data to arrive in non-multiple of six bytes (24 bit samples * 2 channels). Reading fewer bytes at a time allows the conversion to stay far ahead so all reads return the exact number of bytes requested.
+*Update:* Found and fixed two bugs. First allowed the back buffer to be overwritten the first time through the play loop. Second, I did not account for the potential for data to arrive in non-multiple of six bytes (24 bit samples * 2 channels). Reading fewer bytes at a time allows the conversion to stay far ahead so all reads return the exact number of bytes requested.
 
 Think I've done enough on this today. Finger tips hurt. With a bad back, all of this code is being written laying flat. Normal finger pad typing is difficult and most keys are struck with only one hand. Getting old sucks.
 
