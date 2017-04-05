@@ -2,6 +2,8 @@
 
 **Update** 👍 Unusual update before the main article... I just received a second DAC and has just tested multiple concurrent hiccup free streams coming a little bitty ARM dev-board. Both files currently playing are flacs.
 
+***
+
 *Actual first entry for this day:* Looked at some high end audio servers in the multi-thousand dollar range. They don't support multiple streams. Why are they worth the money - just for the DACs? Spend a few hundred on DACs for pas and spend one tenth the money and get multiple concurrent streams. WTF?
 
 Rewrote the media discovery code this morning. Now, it will build a vector of all folders. The invoke OpenMP on each folder. Each thread adds all the permitted files in itself to the database. 
