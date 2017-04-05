@@ -1,3 +1,8 @@
+### 4/5/17
+
+I'm thinking I like what appears to be an unintended feature. The thread that will ride over the audio hardware is being passed information about all of the DACs in the system. I was just pondering how I'm going to assign some ownership of one DAC or another to some client somewhere in the wide world web. It occurs to me, as I eat my breakfast, that this is wrong. DACs want to be free! I'm thinking maybe the choice of DAC will be made exactly at the point of launching a track. At this moment, any client ought to be able to play on any DAC. If some sort of policy needs to be imposed, I can worry about that at a later date and at a higher level.
+
+
 ### 4/4/17
 
 **Update** 👍 Unusual update before the main article... I just received a second DAC and has just tested multiple concurrent hiccup free streams coming a little bitty ARM dev-board. Both files currently playing are flacs.
