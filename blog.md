@@ -2,7 +2,7 @@
 
 I'm thinking I like what appears to be an unintended feature. The thread that will ride over the audio hardware is being passed information about all of the DACs in the system. I was just pondering how I'm going to assign some ownership of one DAC or another to some client somewhere in the wide world web. It occurs to me, as I eat my breakfast, that this is wrong. DACs want to be free! I'm thinking maybe the choice of DAC will be made exactly at the point of launching a track. At this moment, any client ought to be able to play on any DAC. If some sort of policy needs to be imposed, I can worry about that at a later date and at a higher level.
 
-*Update* This morning's coding lays formal groundwork for clients to cause changes in the thread managing
+*Update:* This morning's coding lays formal groundwork for clients to cause changes in the thread managing
 the actual hardware. A client can cause a command to be added in a thread safe way to the player's thread
 command queue. Such commands are p, r, s and z for play, resume, stop and pause (catch some z's). Synch
 is accomplished via a semaphore and lock in a one-sided produce/consumer with infinite resources.
@@ -10,7 +10,9 @@ is accomplished via a semaphore and lock in a one-sided produce/consumer with in
 It has been a LOT of work relatively speaking, to integrate the player. But then, this is where the
 potatoes go on the fork isn't it. Thank you VC Ned Hazen for such a lovely metafore. 
 
-*Update* This afternoon has been production in many ways. With regard to pass, I can now send player hardware specific commands such as play, pause, etc. from a remote client to any of the DACs. The multi-threaded command passing seems to be working very well. Remember, commands passed from the connection manager to the player thread must be controlled carefully. Review: There is a std::queue guarded by an std::mutex. Then, to wake an idle player thread, a pthread_semaphore is used. If the player was NOT idle, the sem_wait will return immediately because a sem_post is done while the queue is locked and a command is added. Simple. 
+*Update:* This afternoon has been productive in many ways. With regard to pas, I can now send player hardware specific commands such as play, pause, etc. from a remote client to any of the DACs. The multi-threaded command passing seems to be working very well. Remember, commands passed from the connection manager to the player thread must be controlled carefully. Review: There is a std::queue guarded by an std::mutex. Then, to wake an idle player thread, a pthread_semaphore is used. If the player was NOT idle, the sem_wait will return immediately because a sem_post is done while the queue is locked and a command is added. Simple.
+
+But now I am typing vi commands everywhere. Even herex:wq
 
 Next - tonight maybe - the audio hardware player and then a GUI could be started!
 
