@@ -1,3 +1,5 @@
+AUDIO DAC MAKERS - I NEED MORE DACS TO FIND OUT HOW MANY CONCURRENT STREAMS A TYPE OF MAIN BOARD CAN SUPPORT. I AM SEEKING SPONSORS TO PROVIDE ONE OR MORE OF THEIR USB DAC PRODUCTS. PLEASE CONTACT ME IF INTERESTED, USING MY LINKEDIN ACCOUNT (SEE "This is me" on main project page).
+
 pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825).
 
 ![odroid UX4](http://www.hardkernel.com/main/_Files/prdt/2016/201606/G143452239825-1.jpg)
