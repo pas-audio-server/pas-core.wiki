@@ -2,6 +2,13 @@
 
 I'm thinking I like what appears to be an unintended feature. The thread that will ride over the audio hardware is being passed information about all of the DACs in the system. I was just pondering how I'm going to assign some ownership of one DAC or another to some client somewhere in the wide world web. It occurs to me, as I eat my breakfast, that this is wrong. DACs want to be free! I'm thinking maybe the choice of DAC will be made exactly at the point of launching a track. At this moment, any client ought to be able to play on any DAC. If some sort of policy needs to be imposed, I can worry about that at a later date and at a higher level.
 
+*Update* This morning's coding lays formal groundwork for clients to cause changes in the thread managing
+the actual hardware. A client can cause a command to be added in a thread safe way to the player's thread
+command queue. Such commands are p, r, s and z for play, resume, stop and pause (catch some z's). Synch
+is accomplished via a semaphore and lock in a one-sided produce/consumer with infinite resources.
+
+It has been a LOT of work relatively speaking, to integrate the player. But then, this is where the
+potatoes go on the fork isn't it. Thank you VC Ned Hazen for such a lovely metafore. 
 
 ### 4/4/17
 
