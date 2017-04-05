@@ -2,7 +2,7 @@
 
 **Update** 👍 Unusual update before the main article... I just received a second DAC and has just tested multiple concurrent hiccup free streams coming a little bitty ARM dev-board. Both files currently playing are flacs.
 
-Looked at some high end audio servers in the multi-thousand dollar range. They don't support multiple streams. Why are they worth the money - just for the DACs? Spend a few hundred on DACs for pas and spend one tenth the money and get multiple concurrent streams. WTF?
+*Actual first entry for this day:* Looked at some high end audio servers in the multi-thousand dollar range. They don't support multiple streams. Why are they worth the money - just for the DACs? Spend a few hundred on DACs for pas and spend one tenth the money and get multiple concurrent streams. WTF?
 
 Rewrote the media discovery code this morning. Now, it will build a vector of all folders. The invoke OpenMP on each folder. Each thread adds all the permitted files in itself to the database. 
 
@@ -30,11 +30,15 @@ Here's snippet of output from the terminal-based client. I am searching for trac
 > 8982	The Beach Boys	Endless Harmony (from 'Keepin	Endless Harmony Soundtrack	Other  
 > Command:  
 
-*Update:* Stubs for the audio component have been needed.
+*Update:* Stubs for the audio component have been added.
 
 The network manager is already multi-threaded accepting connections and farming them out to their own thread.
 
 This thread is the logical place to spin off the audio playing thread. The network connection thread will loop over messages coming from an external client. It will service those that it can, directly. It launches the audio managing thread and exchanges data with it via shared memory guarded by mutexes. That's my current thinking, anyway.
+
+*Update:* Much work accomplished - zeroing in on the immediately preceding idea. Why the hell does anyone watch those stupid housewives shows? Wife loves them. I love her. Transitivity does **not** hold in the algebra of our marriage in this matter.
+
+Note to Lozord: I thought this was going to be my summer project. It's almost ready for a GUI!
 
 ### 4/3/17
 
