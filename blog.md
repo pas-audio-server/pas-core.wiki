@@ -10,6 +10,10 @@ is accomplished via a semaphore and lock in a one-sided produce/consumer with in
 It has been a LOT of work relatively speaking, to integrate the player. But then, this is where the
 potatoes go on the fork isn't it. Thank you VC Ned Hazen for such a lovely metafore. 
 
+*Update* This afternoon has been production in many ways. With regard to pass, I can now send player hardware specific commands such as play, pause, etc. from a remote client to any of the DACs. The multi-threaded command passing seems to be working very well. Remember, commands passed from the connection manager to the player thread must be controlled carefully. Review: There is a std::queue guarded by an std::mutex. Then, to wake an idle player thread, a pthread_semaphore is used. If the player was NOT idle, the sem_wait will return immediately because a sem_post is done while the queue is locked and a command is added. Simple. 
+
+Next - tonight maybe - the audio hardware player and then a GUI could be started!
+
 ### 4/4/17
 
 **Update** 👍 Unusual update before the main article... I just received a second DAC and has just tested multiple concurrent hiccup free streams coming a little bitty ARM dev-board. Both files currently playing are flacs.
