@@ -9,3 +9,7 @@ pas is being developed with an [audioengine D3](http://audioengineusa.com/Store/
 Multi-stream support to be tested with a [DragonFly Black](http://www.audioquest.com/dragonfly-series/#features).
 
 ![DragonFly Black](http://www.audioquest.com/wp-content/uploads/2016/04/df-main-1.png)
+
+p.s. This worked out of the box. Simply added the USB id to /etc/modprobe.d/alsa_something_something.conf.
+
+Multiple stream support is confirmed!
