@@ -1,5 +1,9 @@
 ### 4/6/17
 
+I've added code to trip looking for a command inside the main loop of the player thread. This code path exercises the NON blocking access of the command queue. It seems to work as the 'Q' (terminate the thread) and 's' (stop the current track) commands work when sent from the client.
+
+### 4/6/17
+
 Trying a doubling of the current buffer size to (1 << 13) * 6. Recall two samples (stereo) of 24 bit audio is 6 bytes. Pulse will fail if it is asked to write something that isn't an even multiple of 6 (in the 24 bit per sample mode).
 
 The current Player Thread architecture combines audio decoding and playing. This has consequences that are not nice.
