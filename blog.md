@@ -1,3 +1,11 @@
+### 4/6/17
+
+Added timecode during breakfast. This took longer than expected as I saw various opportunities to refactor copy / pasted code. 
+
+Note to youngsters: write in one place, test in one place, fix in one place. 
+
+Why is flushing cin so hard?
+
 ### 4/5/17
 
 Welcome aboard LOZORD as a collaborator. LOZORD knows all those new fangled frameworks and dreamworks and homeworks and things that I am too old to figure out.
