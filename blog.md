@@ -1,5 +1,9 @@
 ### 4/5/17
 
+Welcome aboard LOZORD as a collaborator. LOZORD knows all those new fangled frameworks and dreamworks and homeworks and things that I am too old to figure out.
+ 
+### 4/5/17
+
 This merits its own entry. I can now use the client to remotely launch multiple songs simultaneously in pas. DAC 1 is playing, right now, Frankie Goes To Hollywood. DAC 0 is playing, right now, Pink Floyd. Both DACs are driven from files on the NAS (one mp3, the other flac). No runs, drips or errors.
 
 ### 4/5/17
