@@ -1,5 +1,7 @@
 These are milestones worthy of highlighting. Please see the blog for details.
 
+**04/05/17** **REMOTELY LAUNCHED AUDIO ON MULTIPLE STREAMS**
+
 **04/05/17** Multi-threaded command architecture running allowing a remote client to issue basic audio commands such as play, pause, etc. directly to the hardware managing thread is running.
 
 **04/04/17** Command line client can perform database queries over the network.
