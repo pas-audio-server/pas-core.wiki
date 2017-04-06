@@ -1,5 +1,14 @@
 ### 4/6/17
 
+Trying a doubling of the current buffer size to (1 << 13) * 6. Recall two samples (stereo) of 24 bit audio is 6 bytes. Pulse will fail if it is asked to write something that isn't an even multiple of 6 (in the 24 bit per sample mode).
+
+The current Player Thread architecture combines audio decoding and playing. This has consequences that are not nice.
+
+1. It means that I cannot easily add Internet Radio, which apparently is a thing.
+2. It means I cannot rewind or fast forward. This may not be an issue as you cannot do this with Internet Radio (easily) either. Apparently, Internet Radio is a thing.
+
+### 4/6/17
+
 Added timecode during breakfast. This took longer than expected as I saw various opportunities to refactor copy / pasted code. 
 
 Note to youngsters: write in one place, test in one place, fix in one place. 
