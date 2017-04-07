@@ -1,5 +1,8 @@
 ### 4/7/17
 
+Revisited the clean termination issue - needed to add setsockopts to work-around TIME_WAIT. I should have though  of this sooner. The error message implied network, not audio. I was guilty of not interpreting all the information at my disposal. 
+
+### 4/7/17
 You can specify an output sample rate and if the track differs ffmpeg with resample. BUT... it introduces noise when starting up. Tsst. There is an option to seek in ffmpeg (-ss). It did not solve my problem. I solved this by skipping the first three buffers work of samples. I am using 24KB again so this means I skip the first 0.84 seconds of every track. This is not great. *Maybe* I can get rid of this for non-resamples tracks by logging sample rate in the database.
 
 The offending mp3s have a sample rate of 22500!!!
