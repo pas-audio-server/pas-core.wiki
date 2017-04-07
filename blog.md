@@ -7,6 +7,8 @@ You can specify an output sample rate and if the track differs ffmpeg with resam
 
 The offending mp3s have a sample rate of 22500!!!
 
+Now I'll get back to mysql / client features.
+
 ### 4/7/17
 
 Took a detour to get the player thread to *cleanly* shut down pulseaudio.
