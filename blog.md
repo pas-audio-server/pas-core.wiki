@@ -1,5 +1,11 @@
 ### 4/7/17
 
+Pretty exhausted. I decided to serialize data from server to client in json. I know nothing about json so had to learn it. Search and serialization is almost complete. On the other end I have no idea how to parse. I'll have to learn that too.
+
+Taking a walk to exercise my back. See if I drop to the cold hard ground in pain.
+
+### 4/7/17
+
 Revisited the clean termination issue - needed to add setsockopts to work-around TIME_WAIT. I should have though  of this sooner. The error message implied network, not audio. I was guilty of not interpreting all the information at my disposal. 
 
 ### 4/7/17
