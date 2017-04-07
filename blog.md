@@ -1,4 +1,14 @@
-### 4/6/17
+###4/7/17### 
+
+Resume and pause now work. Implementation was a *perfect* case for a `goto`. 
+
+As implemented, once entering the paused state any player thread command will awaken the thread. The newest command will be drained from the buffer and executed. So, when paused, even a play something else command will do the right thing.
+
+The new command line client is *so* much easier to use and code.
+
+Next up: reimplementing things like a general mysql query in the new client.
+
+###4/6/17###
 
 I am confident in the non-blocking command interface (commands such as play, pause, etc.).
 
