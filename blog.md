@@ -1,4 +1,4 @@
-###4/7/17### 
+### 4/7/17
 
 Resume and pause now work. Implementation was a *perfect* case for a `goto`. 
 
@@ -8,7 +8,7 @@ The new command line client is *so* much easier to use and code.
 
 Next up: reimplementing things like a general mysql query in the new client.
 
-###4/6/17###
+### 4/6/17
 
 I am confident in the non-blocking command interface (commands such as play, pause, etc.).
 
