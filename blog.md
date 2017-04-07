@@ -1,5 +1,13 @@
 ### 4/6/17
 
+I am confident in the non-blocking command interface (commands such as play, pause, etc.).
+
+I've retired the first version of the command line client as it was written sloppily. The version has a bit more thought in it. It's working great.
+
+This has been (all this actually) has largely been written in bed as I am suffering some excruciating back pain. Note to you youngin's - never stop being physically active. Forty plus years of intense coding without break has *broken* me. Don't let it happen to you.
+ 
+### 4/6/17
+
 I've added code to trip looking for a command inside the main loop of the player thread. This code path exercises the NON blocking access of the command queue. It seems to work as the 'Q' (terminate the thread) and 's' (stop the current track) commands work when sent from the client.
 
 ### 4/6/17
