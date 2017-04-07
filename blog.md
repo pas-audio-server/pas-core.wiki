@@ -1,5 +1,17 @@
 ### 4/7/17
 
+This experience with json has reminded of how god awful, elitist, arrogant, unprofessional and childish Linux developers can be. Hours of searching for nonexistent documentation. The typical "Our code is our documentation" Linux bullshit. 
+
+Compile it from source. Install these 19 packages before you CAN compile the 20th from source and oh yeah, you have to compile 13 out of 19 from source so you can compile the 20th from source. But no, wait.
+
+You have to get the patch from Bob that patches the patch from Joe who doesn't maintain his patch of Jim's patch of a mod of a hack from Zeke. No one knows who Zeke is and no one has heard from him since a drug bust in Tajikistan. 
+
+But don't worry. The package you wanted is so last week. There's a new god's-gift-to-socially-awkward-males out now. But you have to compile it source. And it's written in brainfuck because, why not.
+
+And don't even start with your bull shit about how if I don't like it I should go back to Windows. I fucking taught Unix internals at Bell Fucking Labs. I was being nice before... I really HAVE forgotten more than you'll ever know. You god damned babies. Grow the fuck up.
+
+### 4/7/17
+
 Pretty exhausted. I decided to serialize data from server to client in json. I know nothing about json so had to learn it. Search and serialization is almost complete. On the other end I have no idea how to parse. I'll have to learn that too.
 
 Taking a walk to exercise my back. See if I drop to the cold hard ground in pain.
