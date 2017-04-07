@@ -4,7 +4,7 @@ I am confident in the non-blocking command interface (commands such as play, pau
 
 I've retired the first version of the command line client as it was written sloppily. The version has a bit more thought in it. It's working great.
 
-This has been (all this actually) has largely been written in bed as I am suffering some excruciating back pain. Note to you youngin's - never stop being physically active. Forty plus years of intense coding without break has *broken* me. Don't let it happen to you.
+This has been (all this actually) has largely been written in bed as I am suffering some excruciating back pain. Note to you youngin's - never stop being physically active. Forty plus years of intense coding without breaks has broken *me*. Don't let it happen to you. That 30 hour marathon? It will cost you later in life.
  
 ### 4/6/17
 
