@@ -1,5 +1,11 @@
 ### 4/7/17
 
+Took a detour to get the player thread to *cleanly* shut down pulseaudio.
+
+And, *finally* found a track recorded at a different sample rate meaning that I have to deal with that issue now. I figured it was coming and was surprised I hadn't been bitten by it yet.
+
+### 4/7/17
+
 Resume and pause now work. Implementation was a *perfect* case for a `goto`. 
 
 As implemented, once entering the paused state any player thread command will awaken the thread. The newest command will be drained from the buffer and executed. So, when paused, even a play something else command will do the right thing.
