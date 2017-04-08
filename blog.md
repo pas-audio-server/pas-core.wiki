@@ -8,7 +8,9 @@ You have to get the patch from Bob that patches the patch from Joe who doesn't m
 
 But don't worry. The package you wanted is so last week. There's a new god's-gift-to-socially-awkward-males out now. But you have to compile it source. And it's written in brainfuck because, why not.
 
-And don't even start with your bull shit about how if I don't like it I should go back to Windows. I fucking taught Unix internals at Bell Fucking Labs. I was being nice before... I really HAVE forgotten more than you'll ever know. You god damned babies. Grow the fuck up.
+And don't even start with your bull shit about how if I don't like it I should _____. I fucking taught Unix internals at Bell Fucking Labs. I was being nice before... I really HAVE forgotten more than you'll ever know. You god damned babies. Grow the fuck up.
+
+If you profess your grooviness by contributing to open source, you've contributed nothing at all if your work is ill-documented, shoddy or arcane. All you've done is masturbated with a keyboard for your own vanity and feelz.
 
 ### 4/7/17
 
