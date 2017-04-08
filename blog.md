@@ -1,5 +1,25 @@
 ### 4/7/17
 
+Implemented who and what. Regularized the command format.
+
+Here are the commands implemented so far.
+
+<pre>
+ac        artist count
+tc        track count
+se c p    select on column c with pattern p
+sq        server quit
+n P       play on DAC n
+n Z       pause DAC n
+n S       stop DAC n
+n R       resume DAC n
+n who     artist on DAC n
+n what    title on DAC n
+n ti      timecode on DAC n
+</pre>
+
+### 4/7/17
+
 This experience with json has reminded of how god awful, elitist, arrogant, unprofessional and childish Linux developers can be. Hours of searching for nonexistent documentation. The typical "Our code is our documentation" Linux bullshit. 
 
 Compile it from source. Install these 19 packages before you CAN compile the 20th from source and oh yeah, you have to compile 13 out of 19 from source so you can compile the 20th from source. But no, wait.
