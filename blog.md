@@ -1,3 +1,7 @@
+### 4/8/17
+
+Feeling my way through json parsing.
+
 ### 4/7/17
 
 Implemented who and what. Regularized the command format.
