@@ -1,5 +1,27 @@
 ### 4/8/17
 
+Next and Clear are done.
+
+Here are the defined commands now:
+
+<pre>
+ac        artist count
+tc        track count
+se c p    select on column c with pattern p
+sq        server quit
+n P       **QUEUE** on DAC n
+n Z       pause DAC n
+n S       stop DAC n
+n R       resume DAC n
+n who     artist on DAC n
+n what    title on DAC n
+n ti      timecode on DAC n
+n next    skip to next queued track on DAC n
+n clear   clear the queue for DAC n
+</pre>
+
+### 4/8/17
+
 OK - refactoring of how tracks are played is complete. Drawing off a play queue is done. Waking when queue is empty is done. Still to come:
 
 - Next
