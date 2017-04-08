@@ -4,7 +4,7 @@ Let's hash through some ideas.
 
 I want to:
 - be able to queue up many tracks at once "n queue id"
-- advance to next "n NEXT" - goes to player thread
+- advance to next "n P" - if already playing
 - clear the queue "n clear"
 - I can already pause "n Z"
 - I can already resume "n R"
