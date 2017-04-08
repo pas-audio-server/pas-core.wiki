@@ -1,7 +1,14 @@
 ### 4/8/17
 
-Felt my way through json parsing. There is no documentation on how memory is reclaimed other than json_object_put(). Do I put() for every json_object even those that come as part of larger ones? Or,
-do I do just one put().
+BTW the blocking , non-blocking point below came up because I am using pas for all my tunes today. Feeling proud.
+
+### 4/8/17
+
+Felt my way through json parsing. There is little on how memory is reclaimed other than json_object_put(). Do I put() for every json_object even those that come as part of larger ones? Or, do I do just one put() for the larger object? Sorry folks, unless you are very disciplined - doxygen is not enough.
+
+I understand json-c is reference counted so I'm going to shut my eyes for now, and hope it works out. I am not happy about knowingly allowing a potential memory leak to exist. 
+
+**TODO** *I can answer this question for myself, which I will have to put off, by writing a test harness and watching its memory footprint change.*
 
 Now that player thread commands are all asynchronous, I realize I have to have something that allows
 me to queue up blocking requests. That is:
