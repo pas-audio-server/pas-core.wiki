@@ -1,3 +1,24 @@
+### 4/18/17
+
+Let's hash through some ideas.
+
+I want to:
+- be able to queue up many tracks at once "n queue id"
+- advance to next "n NEXT" - goes to player thread
+- clear the queue "n clear"
+- I can already pause "n Z"
+- I can already resume "n R"
+
+There is a command queue (semaphore and lock).
+
+Change implementation of "n P" so that it doesn't look at its argument but instead draws from a play queue.
+
+Protect the play queue with lock only.
+
+If, when adding  to play queue, you find it empty, issue "n P".
+
+Seems like it will work.
+
 ### 4/8/17
 
 BTW the blocking , non-blocking point below came up because I am using pas for all my tunes today. Feeling proud.
