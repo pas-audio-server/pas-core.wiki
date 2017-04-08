@@ -1,5 +1,17 @@
 ### 4/8/17
 
+Felt my way through json parsing. There is no documentation on how memory is reclaimed other than json_object_put(). Do I put() for every json_object even those that come as part of larger ones? Or,
+do I do just one put().
+
+Now that player thread commands are all asynchronous, I realize I have to have something that allows
+me to queue up blocking requests. That is:
+
+I have handled stopping a current track and playing a new track if the thread receives another play command. But what if I want to play a playlist autonomously. At the very least I need a callback mechanism where the player thread can notify a listener that the current track is done.
+
+Without the ability to have blocking play requests, someone is going to have to poll. That would be a *bad *idea*.
+
+### 4/8/17
+
 Feeling my way through json parsing.
 
 ### 4/7/17
