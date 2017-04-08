@@ -1,4 +1,11 @@
-### 4/18/17
+### 4/8/17
+
+OK - refactoring of how tracks are played is complete. Drawing off a play queue is done. Waking when queue is empty is done. Still to come:
+
+- Next
+- Clear
+
+### 4/8/17
 
 Let's hash through some ideas.
 
