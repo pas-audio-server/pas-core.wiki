@@ -1,5 +1,9 @@
 ### 4/8/17
 
+LOZORD suggests using Google's Proto Buffers rather than json to transfer data and commands. Sounds good to me. 
+
+### 4/8/17
+
 Next and Clear are done.
 
 Here are the defined commands now:
