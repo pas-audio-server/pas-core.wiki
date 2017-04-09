@@ -1,5 +1,9 @@
 ### 4/8/17
 
+We'll need something like cd, pwd and ls.
+
+### 4/8/17
+
 LOZORD suggests using Google's Proto Buffers rather than json to transfer data and commands. Sounds good to me. 
 
 ### 4/8/17
