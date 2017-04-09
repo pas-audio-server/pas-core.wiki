@@ -1,3 +1,9 @@
+### 4/9/17
+
+I was going to start on rewriting the file system handling but...
+
+I decided to revamp the logging capability to make it more useful in a production environment (no more output to the console). Since logging was so liberally emplaced this was a *very* long process. I introduced two bugs which took a long time to find - both were stupid typos of one character length. Rookie mistakes, we all make them. But, I used the opportunity to expand the debugging power in the logger and its use.
+ 
 ### 4/8/17
 
 We'll need something like cd, pwd and ls. Makes sense to model the database after the Unix file system itself.
