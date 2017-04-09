@@ -1,6 +1,20 @@
 ### 4/8/17
 
-We'll need something like cd, pwd and ls.
+We'll need something like cd, pwd and ls. Makes sense to model the database after the Unix file system itself.
+
+<pre>
+table dirs
++ dir_id
++ parent_id
++ name
+
+table tracks
++ id
++ dir_id
++ stuff
+</pre>
+
+I knew this was coming.
 
 ### 4/8/17
 
