@@ -4,7 +4,7 @@ Good one. If ffmpeg up-samples (say from 22500 on a crap mp3 to 44100 Khz), it i
 
 A few days later I play a flac and ... the entire track turns to pssst. Uggh.
 
-Now, the player thread checks the file extension - if mp3 it skipps. Otherwise it doesn't. Something to watch out for though, there may be other low resolution file formats besides mp3.
+Now, the player thread checks the file extension - if mp3 it skips. Something to watch out for though, there may be other low resolution file formats besides mp3.
 
 Protobuffers are almost implemented in a branch. These will replace the ad hoc parsing / exchanging of command between the UI and pas. LOZORD is designing the protos. I'm implementing the prototype in the command line client and pas server.
 
