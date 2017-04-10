@@ -1,5 +1,9 @@
 ### 4/9/17
 
+Protobuffers are understood now and working in a test harness. Quite cool. Way easier than json or xml.
+
+### 4/9/17
+
 Good one. If ffmpeg up-samples (say from 22500 on a crap mp3 to 44100 Khz), it introduces a 0.8 second pssst. So, I skipped the first three buffers. No more pssst. Great right?
 
 A few days later I play a flac and ... the entire track turns to pssst. Uggh.
