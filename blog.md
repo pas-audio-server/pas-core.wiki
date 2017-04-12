@@ -9,7 +9,7 @@ For example:
  29 // This is a return type
  30 message Row {
  31     Type type = 1;
- 32     map <string, string> results = 2;
+ 32     map &lt;string, string> results = 2;
  33 }
  34
  35 // This is a return type
