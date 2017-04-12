@@ -1,3 +1,27 @@
+### 4/12/17
+
+The last few days have been spent learning how to use protocol buffers (from Google) and converting the pas server and command line client to use them. All is going well and is almost finished. It is nice to know that the pas server itself is nearing completion for a beta 1 as the functionality is mostly there and with the conversion to proto buffers, its communication to a front end server is almost there too.
+
+Proto buffers are indeed making things easier that using XML or json.
+
+For example:
+<pre>
+ 29 // This is a return type
+ 30 message Row {
+ 31     Type type = 1;
+ 32     map <string, string> results = 2;
+ 33 }
+ 34
+ 35 // This is a return type
+ 36 message SelectResult
+ 37 {
+ 38     Type type = 1;
+ 39     repeated Row row = 2;
+ 40 }
+</pre>
+
+This specifies the message structure for returning rows from a database. SelectResult contains an array of Row. Row contains a map of column names to column contents. Accessing these data are just about identical to accessing the same native C++ structures.
+
 ### 4/9/17
 
 Protobuffers are understood now and working in a test harness. Quite cool. Way easier than json or xml.
