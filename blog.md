@@ -1,5 +1,9 @@
 ### 4/12/17
 
+I can now build, transmit, receive and decode the messages described below.
+
+### 4/12/17
+
 The last few days have been spent learning how to use protocol buffers (from Google) and converting the pas server and command line client to use them. All is going well and is almost finished. It is nice to know that the pas server itself is nearing completion for a beta 1 as the functionality is mostly there and with the conversion to proto buffers, its communication to a front end server is almost there too.
 
 Proto buffers are indeed making things easier that using XML or json.
