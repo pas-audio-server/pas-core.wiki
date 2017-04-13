@@ -24,9 +24,11 @@ exceptions that leave the function separately as they are side effects.
 
 Whenever you have something serious to bring our attention to use:
 
+<pre>
 // NOTE:
 // NOTE: The comment
 // NOTE:
+</pre>
 
 The prefix and suffix are necessary.
 
