@@ -1,3 +1,35 @@
+## Commenting
+
+Perry teaches the following concerning commenting.
+* Do it. Comments allow you and others to get back into the zone faster.
+* Comment your thinking not what you're doing. Anyone reading the code knows what i++ means. Don't comment "increment i"
+* The bulk of your comments should come before the function where you describe the purpose of the entire
+function - what are your expectations for it? Any assumptions? What side effects does it have? Break out 
+exceptions that leave the function separately as they are side effects.
+* Use this template:
+
+<pre>
+/*  FUNCTIONNAME() - This function
+
+    Parameters:
+
+    Returns:
+
+    Side Effects:
+
+    Expceptions:
+
+*/
+</pre>
+
+Whenever you have something serious to bring our attention to use:
+
+// NOTE:
+// NOTE: The comment
+// NOTE:
+
+The prefix and suffix are necessary.
+
 ## RETURN VALUES SHOULD BE CHECKED
 
 If it at all matters, do it!
