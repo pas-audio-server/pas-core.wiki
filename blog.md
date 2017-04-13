@@ -1,3 +1,9 @@
+### 4/13/17
+
+Started a curses based pas client. Because? 'Murica.
+
+![Curses Client](https://scontent-ord1-1.xx.fbcdn.net/v/t31.0-8/17880371_1994127367484232_5032465392377359189_o.jpg?oh=5d84d956ea399746c468871ef21bd840&oe=599838A0)
+
 ### 4/12/17
 
 Integration of protocol buffers is complete. Slowed down in part by a lack of accessible documentation from Google. Much time spent on bug which turned out to be data length dependent over the wire. recv() flag of MSG_WAITALL cured what ailed me.
