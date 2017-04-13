@@ -1,5 +1,11 @@
 ### 4/12/17
 
+Integration of protocol buffers is complete. Slowed down in part by a lack of accessible documentation from Google. Much time spent on bug which turned out to be data length dependent over the wire. recv() flag of MSG_WAITALL cured what ailed me.
+
+I have ordered a third DAC (from Fiio). Note that the Fiio X5 crashed Linux. Let's hope for better results. Also, don't tell my wife that I ordered it.
+
+### 4/12/17
+
 I can now build, transmit, receive and decode the messages described below.
 
 ### 4/12/17
