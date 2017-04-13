@@ -32,6 +32,8 @@ Whenever you have something serious to bring our attention to use:
 
 The prefix and suffix are necessary.
 
+**Avoid comments to the side of statements.**
+
 ## RETURN VALUES SHOULD BE CHECKED
 
 If it at all matters, do it!
