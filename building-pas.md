@@ -68,6 +68,31 @@ Wait. You can't leave your terminal. Have dinner at your terminal.
 
 Wait. You can't leave your terminal. Have drinks at your terminal.
 
-15. Reconsider why anyone develops on Linux.
+15. **Really** seriously reconsider why anyone develops on Linux.
 
+There are warnings thrown by the build. I deduct 10 percent of my student's grades for even one warning.
+
+16. Mate with an elephant. Wait for the result to gestate. Eighteen months, is it?
+
+17. Oh for fuck's sake.
+
+18. Sweet Jesus thank you. Rebuild pas proto commands with:
+
+`protoc -I=protos --cpp_out=protos/cpp --go_out=protos/go protos/commands.proto`
+
+19. The pas server finally build. Try the command-line client.
+
+20. Edit server/db_component.cpp to set the IP address of your mysql server. This is needed only if you're not running the server on the same machine as the mysql server.
+
+21. Run
+
+`pacmd list-sinks`
+
+after attempting server.out. Attempting server.out first will cause the pulseaudio system to start enabling pacmd to work.
+
+Note the alsa names. These are what the server will attempt to open. More later.
+
+22. Install ffmpeg.
+
+`apt-get install ffmpeg`
 
