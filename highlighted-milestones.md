@@ -1,5 +1,13 @@
 These are milestones worthy of highlighting. Please see the blog for details.
 
+**04/13/17** pas server quite robust, progress on UIs
+
+Lozord has begun the http server. 
+
+Here's a curses-based client driving three DACs simultaneously.
+
+![Curses Client](https://scontent-atl3-1.xx.fbcdn.net/v/t31.0-8/17917132_1994665244097111_4372928553100760128_o.jpg?oh=4399322525776bc5fe9cdd3345cef5ce&oe=594F65FC)
+
 **04/05/17** **REMOTELY LAUNCHED AUDIO ON MULTIPLE STREAMS**
 
 **04/05/17** Multi-threaded command architecture running allowing a remote client to issue basic audio commands such as play, pause, etc. directly to the hardware managing thread is running.
