@@ -1,5 +1,10 @@
 ### 4/13/17
 
+Nearly done.
+![Curses Client](https://scontent-atl3-1.xx.fbcdn.net/v/t31.0-8/17917132_1994665244097111_4372928553100760128_o.jpg?oh=4399322525776bc5fe9cdd3345cef5ce&oe=594F65FC)
+
+### 4/13/17
+
 Started a curses based pas client. Because? 'Murica.
 
 ![Curses Client](https://scontent-ord1-1.xx.fbcdn.net/v/t31.0-8/17880371_1994127367484232_5032465392377359189_o.jpg?oh=5d84d956ea399746c468871ef21bd840&oe=599838A0)
