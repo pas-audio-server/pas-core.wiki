@@ -1,6 +1,7 @@
 ### 4/13/17
 
-Nearly done.
+Nearly done. Notice there are three DACs running concurrently now.
+
 ![Curses Client](https://scontent-atl3-1.xx.fbcdn.net/v/t31.0-8/17917132_1994665244097111_4372928553100760128_o.jpg?oh=4399322525776bc5fe9cdd3345cef5ce&oe=594F65FC)
 
 ### 4/13/17
