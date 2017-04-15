@@ -1,3 +1,20 @@
+### 4/15/17
+
+Spent WAAAAYYY to much time today redoing how the file system is dealt with. I spent hours chasing my tail trying
+to use atomic increments from c++ 11. I spent way too long attributing its inconsistent results to pointer problems elsewhere in my code.
+
+The first (incomplete) pass is in the can. Paths and tracks are now separated (as they should be). All paths are stored in the way that Unix directories are stored - every component directory has an id (me) and the id of its parent (up). The root has an up of -1.
+
+All tracks possess only their own file name and the id of the directory it lives in. This is as it should be. Full paths are easy to derive every once in awhile (when a track is launched on the player). No biggie.
+
+What needs to happen next is that a notion of "namespaces" must be added so that there can be multiple root directories all living in the same database. 
+
+Also, the code checked in today does not call ffprobe so that details about each track are not gathered yet.
+
+All of the database connectivity has been made multithreaded. mysql is easy this regard. Before an OMP pragma I set the number of threads to a known number, then open that many connections in an array. Inside the threaded for loop, the thread ID is used as the index into the connections array. mysql is happy. I'm happy.
+
+Working way too hard on this project but I just cannot stop. I need to stop, but cannot. I'm not in pain any longer (any where near what I was). The pain just sapped me of will to do my normal work. I have to get back into the swing of all things. And the world is getting scarier day by day due to the fascist Cheeto in the White House. Coding non-stop seems to be an escape from the sheer awfulness the state of our nation is in - and the world.
+
 ### 4/14/17
 
 Attempted to get pas running on an x86 Ubuntu guest VM. The software worked great but Linux audio did not. Spent hours on this only to find Linux was the problem. The good news is though that pas is now newly tolerant of individual DAC failures. For example, suppose DAC 1 out of 0, 1 and 2 fails. DACs 0 and 2 will not be impacted and accessing DAC 1 will be properly ignored.
