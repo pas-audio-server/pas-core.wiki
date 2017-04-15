@@ -1,3 +1,23 @@
+### 4/14/17
+
+Attempted to get pas running on an x86 Ubuntu guest VM. The software worked great but Linux audio did not. Spent hours on this only to find Linux was the problem. The good news is though that pas is now newly tolerant of individual DAC failures. For example, suppose DAC 1 out of 0, 1 and 2 fails. DACs 0 and 2 will not be impacted and accessing DAC 1 will be properly ignored.
+
+Instructions were added to the curses GUI. ESC quits in an orderly fashion. The GUI is easier to configure for the future as all size measurements have been made symbolic. Verified there's nothing wrong with the short titles - they really are short that way in the DB.
+
+Tested multiple hours of queued music on three DACs at once.
+
+Added support for clearing play queues to both the connection manager and the curses client. The code to do it was already in audio_component. Added support for appending one DACs queue onto the end of another but there is no way to test this in the curses client. The command line client will have to be modded.
+
+A big one was that the main player loop has been refactored for clarity as well as to fix a couple of bugs.
+* The timecode didn't reset when the NEXT queued song was invoked.
+* What it means to be awakened by play or next was decided and implemented.
+
+Lozord and I gave thought to how an adaptable logging scheme can be implemented. I found the Apache logger online but holy cow, that's too complicated. I figure I'll just add logging levels to the existing logging class.
+
+A potentially harmful bug during tear-down was found and fixed. It was causing pulseaudio to get hung on getting one of its own mutexes. It was something I was doing in the audio_component destructor.
+
+I am very pleased.
+
 ### 4/13/17
 
 Nearly done. Notice there are three DACs running concurrently now.
