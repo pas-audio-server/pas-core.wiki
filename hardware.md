@@ -1,4 +1,4 @@
-AUDIO DAC MAKERS - I NEED MORE DACS TO FIND OUT HOW MANY CONCURRENT STREAMS A TYPE OF MAIN BOARD CAN SUPPORT. I AM SEEKING SPONSORS TO PROVIDE ONE OR MORE OF THEIR USB DAC PRODUCTS. PLEASE CONTACT ME IF INTERESTED, USING MY LINKEDIN ACCOUNT (SEE "This is me" on main project page).
+AUDIO DAC MAKERS - WE NEED MORE DACS TO FIND OUT HOW MANY CONCURRENT STREAMS A TYPE OF MAIN BOARD CAN SUPPORT. WE ARE SEEKING SPONSORS TO PROVIDE ONE OR MORE OF THEIR USB DAC PRODUCTS. PLEASE CONTACT ME IF INTERESTED, USING MY LINKEDIN ACCOUNT (SEE TOP OF README PAGE).
 
 pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825).
 
@@ -15,3 +15,7 @@ Multi-stream support to be tested with a [DragonFly Black](http://www.audioquest
 p.s. This worked out of the box. Simply added the USB id to /etc/modprobe.d/alsa_something_something.conf.
 
 Multiple stream support is confirmed!
+
+A third DAC is now in concurrent use - the Fiio E10K.
+
+![Fiio E10-K](https://images-na.ssl-images-amazon.com/images/I/41Taa5DTsKL.jpg)
