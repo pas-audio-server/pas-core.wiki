@@ -1,5 +1,9 @@
 ### 4/16/17
 
+New file system handling is done and it's killer. Actually, it's 1979 Unix, but that was killer.
+
+### 4/16/17
+
 The code to populate the database will be kept as a separate program. The new code is done (with two exceptions).
 
 1. Namespaces must be added to clients / commands.
