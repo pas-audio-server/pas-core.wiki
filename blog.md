@@ -1,5 +1,9 @@
 ### 4/15/17
 
+One more change - implemented htonl and ntohl on binary lengths.
+
+### 4/15/17
+
 Spent WAAAAYYY to much time today redoing how the file system is dealt with. I spent hours chasing my tail trying
 to use atomic increments from c++ 11. I spent way too long attributing its inconsistent results to pointer problems elsewhere in my code.
 
