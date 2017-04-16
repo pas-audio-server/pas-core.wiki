@@ -1,3 +1,11 @@
+### 4/16/17
+
+The code to populate the database will be kept as a separate program. The new code is done (with two exceptions).
+
+1. Namespaces must be added to clients / commands.
+
+2. There is an uncaught exception waiting in fsmain.cpp. Setting the schema is unguarded.
+
 ### 4/15/17
 
 One more change - implemented htonl and ntohl on binary lengths.
