@@ -6,7 +6,7 @@ Perry teaches the following concerning commenting.
 * The bulk of your comments should come before the function where you describe the purpose of the entire
 function - what are your expectations for it? Any assumptions? What side effects does it have? Break out 
 exceptions that leave the function separately as they are side effects.
-* Use this template:
+* Use something like the following template:
 
 <pre>
 /*  FUNCTIONNAME() - This function
@@ -50,7 +50,11 @@ Tab stops set at 4. **No Exceptions**
 
 Whoever adds to a source file must adhere to the bracing style already present in that file.
 
-The preferred style is the brace-on-newline style:
+Here are two preferred styles:
+
+    void Foo()
+    {
+    }
 
     if (bool)
     {
@@ -62,6 +66,22 @@ The preferred style is the brace-on-newline style:
     while (bool)
     {
     }
+
+*or*
+
+    void Foo()
+    {
+    }
+
+    if (bool) {
+    }
+    else {
+    }
+
+    while (bool) {
+    }
+
+Notice function declarations remain the same. Just be consistent within the same file.
 
 ## Function declarations, commas and references / pointers
 
