@@ -1,3 +1,11 @@
+### 4/17/17
+
+What to add next? Choices:
+1. The existing clients do not know about namespaces. Related, there are no new namespace aware proto3's.
+2. There isn't a document describing the client API. I bet lozord would appreciate this. Maybe this is the right next thing to do.
+3. File system loop checking could be made more robust. To do correctly, this is a fair bit of work.
+4. Checking to see if there are duplicates between namespaces. It would be reasonable to compare checksums. This would be fun to do in a test harness to see how many duplicates I already have. The documentation is the next right thing to do, but this one is more fun. I'll get to the documentation...
+
 ### 4/16/17
 
 New file system handling is done and it's killer. 
