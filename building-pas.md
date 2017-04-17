@@ -96,3 +96,6 @@ Note the alsa names. These are what the server will attempt to open. More later.
 
 `apt-get install ffmpeg`
 
+23. Install curses
+
+`apt-get install ncurses-dev`
