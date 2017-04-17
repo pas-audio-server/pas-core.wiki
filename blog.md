@@ -1,6 +1,10 @@
 ### 4/16/17
 
-New file system handling is done and it's killer. Actually, it's 1979 Unix, but that was killer.
+New file system handling is done and it's killer. 
+
+Actually, it's 1979 Unix, but that was killer. So, by the law of transitivity, this new code is killer too.
+
+Major reorganization of exception handling to make the product more "production ready." Time will tell. Or really, the uncaught exceptions will tell. 
 
 ### 4/16/17
 
