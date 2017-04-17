@@ -63,7 +63,11 @@ Here is similar code for receiving a protocol buffer:
     if (!CommandProcessor(socket, s, dacs, ndacs))
         break;
 
-Both of the above snippets come from connection_manager.cpp.
+## Using protos in general in pas
+
+All pas protos begin with an integer type chosen from a specific set of values. These values are reflected at the top of the protos file. This type first must be the first item in any pas compatible proto. Also, if the contents of the type field does not match any enum, the buffer will be / should be ignored.
+
+This type field is how you and pas tell commands apart.
 
 Once you have received a protocol buffer you must decode its type. Its type must be known before you can deserialize the full message completely. To do so, first sniff it. That is, decode it into a minimal protocol buffer - one containing only its type.
 
@@ -78,8 +82,3 @@ Now you can check g's type to know what else to do. For example:
 
 You can now access all the fields in c using their proper getter and setter.
 
-## Using protos in general in pas
-
-All pas protos begin with an integer type chosen from a specific set of values. These values are reflected at the top of the protos file. This type first must be the first item in any pas compatible proto. Also, if the contents of the type field does not match any enum, the buffer will be / should be ignored.
-
-This type field is how you and pas tell commands apart.
