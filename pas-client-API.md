@@ -25,7 +25,7 @@ The proto buffer string does not have to be endian-aware but the binary length d
 
 ### Code example
 
-This is transmitting a serialized protocol buffer.
+This is transmitting a serialized protocol buffer. That is, it is assumed that the protocol buffer you wish to send is already found in string s. Remember, the string type is used only as a container. The contents are not strings. 
 
     static void SendPB(string & s, int server_socket)
     {
@@ -79,6 +79,10 @@ What looks like an assignment to *type* isn't. All members have their ordinal po
 
 *Type* is an enum contained in the commands.proto.
 
+## Receiving an unknown protocol buffer
+
+*This bit applies if you have no idea what kind of proto buffer you're receiving next. Typically clients do not have this problem as pas's response to you should be documented here.*
+
 Once you have received a protocol buffer you must decode its type. Its type must be known before you can deserialize the full message completely. To do so, first sniff it. That is, decode it into a minimal protocol buffer - one containing only its type.
 
     GenericPB g;
@@ -92,6 +96,10 @@ Now you can check g's type to know what else to do. For example:
             throw LOG2(_log_, "select failed to parse", FATAL);
 
 You can now access all the fields in *SelectQuery c* using their proper getters and setters.
+
+## Receiving an expected protocol buffer
+
+If you know what type to expect, feel free to deserialize it directly into the specific message type you expect. It would be wise, however, to err on the safe side and check the type field anyway.
 
 ## Worked examples
 
