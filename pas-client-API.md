@@ -132,7 +132,7 @@ Going forward we will use generically named messages depending upon the type fie
 
 ## Variadic messages
 
-Sophisticated data types are handled using proto3 *repeated* and *map* type. These are analogous to arrays and, well, maps. Learning to use these is not straightforward. Fortunately, this is documented here to short circuit the joys of discovery.
+Sophisticated data types are handled using proto3 *repeated* and *map* type. These are analogous to arrays and, well, maps. Learning to use these is not straightforward. Fortunately, this is documented here to short circuit the joys of discovery. If you enjoy Internet searching *a lot* then feel free to skip this section.
 
 Let us examine two messages:
 
@@ -192,10 +192,125 @@ Here is complete code receiving this message (from the *curses* client):
         google::protobuf::Map<string, string> results = r.results();
 
         dac_name = results[string("name")];
-        // not germane
+        // not germane code removed here
         string g = results[string("who")];
-        // not germane
+        // not germane code remove here
         g = results[string("what")];
-        // not germane
+        // not germane code removed here
         waddstr(bottom_window, results[string("when")].c_str());
     }
+
+# DAC indexing
+
+pas is tolerant of DACs that fail to initialize. This happens in Linux audio more than we'd like. If a DAC fails to initialize it simply goes missing, leaving a hole in the array of valid DAC numbers. This is how you can tell if a DAC failed.
+
+DACs are numbered from 0. The 'DAC_INFO_COMMAND' used in an example above returns an array of only *initialized* DACs.
+
+Sending commands to an uninitialized DAC will not be answered - you can hang because of this. Maybe we should change this so you don't hang. In the mean time, ensure any DAC you send commands to appears in a previous 'DAC_INFO_COMMAND'.
+
+# Player commands
+
+These are intended for the player thread. Some really are injected directly into the real-time player thread. None of these have return values.
+
+## Queuing a track for play
+
+There is no *play* command per se. All tracks to be played go through an intermediate step of entering a queue of tracks to be played. Only if the queue was empty will the real-time thread be poked.
+
+**Note: This command predates the addition of namespaces. It therefore has a default namespace of "default".**
+
+    message PlayTrackCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+        uint64 track_id = 3;
+    }
+
+The type must be set to 'PLAY_TRACK_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+track_id is the integer identifying the track you want queued. You have previously asked for, and received, a list of tracks with their id's. Note that with the addition of namespaces, the full id of a track queued using this command is 'default.id'.
+
+You can continue using this command if you're content with the 'default' namespace. Otherwise use the 'WE_HAVENT_DEFINED_THIS_YET_COMMAND_SO_DONT_USE_IT' command.
+
+## Pausing a device
+
+The real-time thread receives this command directly. If a track is playing, it pauses. The player thread goes to sleep. Only a resume, stop or next will wake it up.
+
+    message PauseDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
+
+The type must be set to 'PAUSE_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+
+If no track is playing or a track is already playing, no harm is done.
+
+## Resuming a device
+
+The real-time thread receives this command directly. If a track is paused, it resumes. The player thread is awakened from its slumber if it had been asleep.
+
+    message ResumeDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
+
+The type must be set to 'RESUME_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+
+If no track is playing or a track is already playing, no harm is done.
+
+# Stopping a device
+
+The real-time thread receives this command directly. A playing track is stopped. Note it has already been removed from the play queue so there isn't (yet) a provision for something like 'restart'. Tracks on the DAC's play queue are not disturbed.
+
+    message StopDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
+
+The type must be set to 'STOP_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+
+If no track is playing or a track is already playing, no harm is done.
+
+# Clear a device's queue
+
+The real-time thread does not receive this command. A playing track is not disturbed. However, all tracks queued for the DAC are removed from the queue. A subsequent 'NEXT_DEVICE' will not play another track unless new tracks have been queued.
+
+    message ClearDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
+
+The type must be set to 'CLEAR_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+
+If the queue is empty when this is issued, no harm is done.
+
+# Skipping to the next track on a DAC's queue
+
+The real-time thread receives this command directly. A playing track is stopped immediately. The next track on the DAC's queue is started. If the queue is empty, silence will result.
+
+There isn't a dedicated message for this command as this is where we stopped using dedicated commands the simply reused others, setting the type field correctly. 
+
+The type must be set to 'NEXT_DEVICE'.
+
+'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+
+This command will be replaced by the TWO_INTEGERS message (to be added shortly). In the meantime, you can use any of the preceding two integer messages (but set the type correctly).
+
+If the queue is empty when this is issued, no harm is done.
+
