@@ -22,7 +22,7 @@ exceptions that leave the function separately as they are side effects.
 */
 </pre>
 
-Whenever you have something serious to bring our attention to use:
+Whenever you have something serious to bring to developer's attention use:
 
 <pre>
 // NOTE:
