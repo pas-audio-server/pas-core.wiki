@@ -208,6 +208,12 @@ DACs are numbered from 0. The 'DAC_INFO_COMMAND' used in an example above return
 
 Sending commands to an uninitialized DAC will not be answered - you can hang because of this. Maybe we should change this so you don't hang. In the mean time, ensure any DAC you send commands to appears in a previous 'DAC_INFO_COMMAND'.
 
+# Namespaces
+
+We observed that in our first version of pas, we could only support *one* root folder or directory. In order to provide for any number of root folders, we added the notion of namespaces akin to many programming languages. This permits non-unique tracks ids. Other design choices could have been to make all track id's unique. This would work, but would not permit easy answers to queries such as 'search only NAS 7 or search only Mary's machine.' This was one of the motivations behind the namespace idea. A *future* idea is that the namespace field can allow for de-duplication of tracks that are in common to more than one track repository. In this regard, namespaces can act like links across file systems in Linux / Unix.
+
+Commands such as PLAY_TRACK_DEVICE that predate namespaces are backwards compatible in that they imply the 'default' namespace.
+
 # Player commands
 
 These are intended for the player thread. Some really are injected directly into the real-time player thread. None of these have return values.
