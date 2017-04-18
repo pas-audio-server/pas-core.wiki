@@ -105,9 +105,9 @@ If you know what type to expect, feel free to deserialize it directly into the s
 
 Please see client/client.cpp and curses/client.cpp to see actual sample clients. 
 
-# Current architecture
+# Message architecture
 
-Currently, every kind of object (proto) is defined separately. For example:
+Originally, every kind of object (proto) is defined separately. For example:
 
     // This is a send type.
     // A OneInteger is expected back.
@@ -121,4 +121,81 @@ Currently, every kind of object (proto) is defined separately. For example:
         Type type = 1; 
     }
 
-We noticed quickly that this is gratuitous. Notice the structure of both messages are the same. In fact, they are identical to the GenericPB discussed above.
+In gaining more experience with proto3 we noticed this is gratuitous. See how the structure of both messages are the same? In fact, they are identical to the GenericPB discussed above. We observe that the only thing really necessary to distinguish messages from one another is the value in the *type* enum.
+
+Going forward we will use generically named messages depending upon the type field to distinguish them. You have to set the type regardless, so there is no extra work. For example, both the *TrackCountQuery* and the *ArtistCountQuery* can be replaced with the *GenericPB*. Also, notice that the return expected by both of these is the same generically named *OneInteger* whose definition follows:
+
+    message OneInteger {
+        Type type = 1; 
+        uint64 value = 2;
+    }
+
+## Variadic messages
+
+Sophisticated data types are handled using proto3 *repeated* and *map* type. These are analogous to arrays and, well, maps. Learning to use these is not straightforward. Fortunately, this is documented here to short circuit the joys of discovery.
+
+Let us examine two messages:
+
+    message Row {
+        Type type = 1;
+        map <string, string> results = 2;
+    }
+
+    message DacInfo {
+        Type type = 1;
+        repeated Row row = 2;
+    }
+
+A *Row* is well suited for returning the rows of a database in which every column is identified by a *key* in the *map*.
+
+A *DacInfo* contains an array of *Row*.
+
+Here is complete c++ code illustrating building these things:
+
+    case Type::DAC_INFO_COMMAND:
+    {
+       SelectResult sr;
+       sr.set_type(SELECT_RESULT);
+       LOG2(_log_, "SELECT_RESULT", CONVERSATIONAL);
+       for (int i = 0; i < ndacs; i++)
+       {
+            if (acs[i] == nullptr)
+                continue;
+
+            Row * r = sr.add_row();
+            LOG2(_log_, nullptr, VERBOSE);
+            r->set_type(ROW);
+            google::protobuf::Map<string, string> * result = r->mutable_results();
+            LOG2(_log_, nullptr, VERBOSE);
+            (*result)[string("index")] = to_string(i);
+            (*result)[string("name")] = acs[i]->HumanName();
+            (*result)[string("who")] = acs[i]->Who();
+            (*result)[string("what")] = acs[i]->What();
+            (*result)[string("when")] = acs[i]->TimeCode();
+            LOG2(_log_, nullptr, VERBOSE);
+        }
+        if (!sr.SerializeToString(&s))
+            throw LOG2(_log_, "t_c could not serialize", FATAL);
+        LOG2(_log_, nullptr, VERBOSE);
+        SendPB(s, socket);
+    }
+    break;
+
+Here is complete code receiving this message (from the *curses* client):
+
+    SelectResult sr;
+    if (!sr.ParseFromString(s)) {
+        throw string("dacinfocomment parsefromstring failed");
+    }
+    for (int i = 0; i < sr.row_size(); i++) {
+        Row r = sr.row(i);
+        google::protobuf::Map<string, string> results = r.results();
+
+        dac_name = results[string("name")];
+        // not germane
+        string g = results[string("who")];
+        // not germane
+        g = results[string("what")];
+        // not germane
+        waddstr(bottom_window, results[string("when")].c_str());
+    }
