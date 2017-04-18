@@ -15,13 +15,13 @@ In order to send structured data using a streaming transport such as TCP, you mu
 3. Send the proto string. It should be the same number of bytes as specified by the binary length sent in step 1.
 4. Check for error.
 
-### Receiving from pas back at the client.
+### From pas back at the client.
 
 The same steps except instead of send() you are using recv() - expressed in terms of Berkeley sockets.
 
 ### In both cases
 
-The proto string does not have to be endian aware but the binary length does. You must use your equivalent of htonl and ntohl to ensure the binary value intended is sent and received.
+The proto buffer string does not have to be endian-aware but the binary length does. You must use your equivalent of htonl and ntohl to ensure the binary value intended is sent and received.
 
 ### Code example
 
@@ -69,6 +69,16 @@ All pas protos begin with an integer type chosen from a specific set of values. 
 
 This type field is how you and pas tell commands apart.
 
+Here is the pas protocol buffer specification for the simplest message, the GenericPB discussed below:
+
+    message GenericPB {
+        Type type = 1; 
+    }
+
+What looks like an assignment to *type* isn't. All members have their ordinal position specified. 'type' is the first member of GenericPB.
+
+*Type* is an enum contained in the commands.proto.
+
 Once you have received a protocol buffer you must decode its type. Its type must be known before you can deserialize the full message completely. To do so, first sniff it. That is, decode it into a minimal protocol buffer - one containing only its type.
 
     GenericPB g;
@@ -76,9 +86,31 @@ Once you have received a protocol buffer you must decode its type. Its type must
 
 Now you can check g's type to know what else to do. For example:
 
-    SelectQuery c;
-    if (!c.ParseFromString(s))
-        throw LOG2(_log_, "select failed to parse", FATAL);
+    if (g.type() == SELECT_QUERY) {
+        SelectQuery c;
+        if (!c.ParseFromString(s))
+            throw LOG2(_log_, "select failed to parse", FATAL);
 
-You can now access all the fields in c using their proper getter and setter.
+You can now access all the fields in *SelectQuery c* using their proper getters and setters.
 
+## Worked examples
+
+Please see client/client.cpp and curses/client.cpp to see actual sample clients. 
+
+# Current architecture
+
+Currently, every kind of object (proto) is defined separately. For example:
+
+    // This is a send type.
+    // A OneInteger is expected back.
+    message TrackCountQuery {
+        Type type = 1; 
+    }
+
+    // This is a send type.
+    // A OneInteger is expected back.
+    message ArtistCountQuery {
+        Type type = 1; 
+    }
+
+We noticed quickly that this is gratuitous. Notice the structure of both messages are the same. In fact, they are identical to the GenericPB discussed above.
