@@ -272,7 +272,7 @@ This command can be replaced by the TWO_INTEGERS message (to be added shortly).
 
 If no track is playing or a track is already playing, no harm is done.
 
-# Stopping a device
+## Stopping a device
 
 The real-time thread receives this command directly. A playing track is stopped. Note it has already been removed from the play queue so there isn't (yet) a provision for something like 'restart'. Tracks on the DAC's play queue are not disturbed.
 
@@ -289,7 +289,7 @@ This command can be replaced by the TWO_INTEGERS message (to be added shortly).
 
 If no track is playing or a track is already playing, no harm is done.
 
-# Clear a device's queue
+## Clear a device's queue
 
 The real-time thread does not receive this command. A playing track is not disturbed. However, all tracks queued for the DAC are removed from the queue. A subsequent 'NEXT_DEVICE' will not play another track unless new tracks have been queued.
 
@@ -306,7 +306,7 @@ This command can be replaced by the TWO_INTEGERS message (to be added shortly).
 
 If the queue is empty when this is issued, no harm is done.
 
-# Skipping to the next track on a DAC's queue
+## Skipping to the next track on a DAC's queue
 
 The real-time thread receives this command directly. A playing track is stopped immediately. The next track on the DAC's queue is started. If the queue is empty, silence will result.
 
