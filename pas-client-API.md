@@ -47,7 +47,7 @@ This is transmitting a serialized protocol buffer. That is, it is assumed that t
         LOG2(_log_, to_string(bytes_sent), VERBOSE);
     }
 
-Here is similar code for receiving a protocol buffer:
+Here is similar code for receiving a protocol buffer. This is the code pas uses to receive everything from clients:
 
     size_t length = 0;
     bytes_read = recv(socket, (void *) &length, sizeof(length), 0);
@@ -60,8 +60,6 @@ Here is similar code for receiving a protocol buffer:
     bytes_read = recv(socket, (void *) &s[0], length, 0);
     if (bytes_read != length)
         throw LOG2(_log_, "bad recv getting pbuffer: " + to_string(bytes_read), LogLevel::FATAL);
-    if (!CommandProcessor(socket, s, dacs, ndacs))
-        break;
 
 ## Using protos in general in pas
 
@@ -99,7 +97,7 @@ You can now access all the fields in *SelectQuery c* using their proper getters 
 
 ## Receiving an expected protocol buffer
 
-If you know what type to expect, feel free to deserialize it directly into the specific message type you expect. It would be wise, however, to err on the safe side and check the type field anyway.
+If you know what type to expect, feel free to deserialize it directly into the specific message type you expect. It would be wise, however, to check the type field anyway.
 
 ## Worked examples
 
@@ -109,13 +107,11 @@ Please see client/client.cpp and curses/client.cpp to see actual sample clients.
 
 Originally, every kind of object (proto) is defined separately. For example:
 
-    // This is a send type.
     // A OneInteger is expected back.
     message TrackCountQuery {
         Type type = 1; 
     }
 
-    // This is a send type.
     // A OneInteger is expected back.
     message ArtistCountQuery {
         Type type = 1; 
@@ -200,6 +196,10 @@ Here is complete code receiving this message (from the *curses* client):
         waddstr(bottom_window, results[string("when")].c_str());
     }
 
+# An unknown message type
+
+If you send garbage to pas, it should respond with a GenericPB with type set to UNKNOWN_MESSAGE.
+
 # DAC indexing
 
 pas is tolerant of DACs that fail to initialize. This happens in Linux audio more than we'd like. If a DAC fails to initialize it simply goes missing, leaving a hole in the array of valid DAC numbers. This is how you can tell if a DAC failed.
@@ -251,7 +251,7 @@ The type must be set to 'PAUSE_DEVICE'.
 
 'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
 
-This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+This command can be replaced by the OneInteger message.
 
 If no track is playing or a track is already playing, no harm is done.
 
@@ -268,7 +268,7 @@ The type must be set to 'RESUME_DEVICE'.
 
 'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
 
-This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+This command can be replaced by the OneInteger message.
 
 If no track is playing or a track is already playing, no harm is done.
 
@@ -285,7 +285,7 @@ The type must be set to 'STOP_DEVICE'.
 
 'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
 
-This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+This command can be replaced by the OneInteger message.
 
 If no track is playing or a track is already playing, no harm is done.
 
@@ -302,7 +302,7 @@ The type must be set to 'CLEAR_DEVICE'.
 
 'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
 
-This command can be replaced by the TWO_INTEGERS message (to be added shortly).
+This command can be replaced by the OneInteger message.
 
 If the queue is empty when this is issued, no harm is done.
 
@@ -316,7 +316,7 @@ The type must be set to 'NEXT_DEVICE'.
 
 'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
 
-This command will be replaced by the TWO_INTEGERS message (to be added shortly). In the meantime, you can use any of the preceding two integer messages (but set the type correctly).
+This command will be replaced by the OneInteger message
 
 If the queue is empty when this is issued, no harm is done.
 
@@ -335,7 +335,7 @@ The type must be ONE_STRING.
 
 ## Who is playing
 
-Specifying a DAC index, this command will return the artist playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhoDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHO_DEVICE.
+Specifying a DAC index, this command will return the artist playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhoDeviceCommand is given next, but can be replaced by a OneInteger message provided that type is set to WHO_DEVICE.
 
     message WhoDeviceCommand {
         Type type = 1; 
@@ -344,7 +344,7 @@ Specifying a DAC index, this command will return the artist playing on that DAC.
 
 ## What is playing
 
-Specifying a DAC index, this command will return the title of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhoDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHAT_DEVICE.
+Specifying a DAC index, this command will return the title of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhoDeviceCommand is given next, but can be replaced by a OneInteger message provided that type is set to WHAT_DEVICE.
 
     message WhatDeviceCommand {
         Type type = 1; 
@@ -354,7 +354,7 @@ Specifying a DAC index, this command will return the title of the track playing 
 
 ## When is playing
 
-Specifying a DAC index, this command will return the timecode of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhenDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHEN_DEVICE.
+Specifying a DAC index, this command will return the timecode of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhenDeviceCommand is given next, but can be replaced by a OneInteger message provided that type is set to WHEN_DEVICE.
 
 If a track is playing, its current timecode will be returned in the form of hh:mm:ss.
 
@@ -396,3 +396,5 @@ The returned rows are maps which will have the following tags:
 The size of the array tells you how many working DACs you have. There will be that many rows.
 
 # A nearly generic universal MySQL select
+
+Still to be documented
