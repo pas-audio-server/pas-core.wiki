@@ -4,6 +4,8 @@
 
 See the [[pas client API]].
 
+Cleaned up the commands.proto.
+
 ### 4/18/17
 
 **Documentation** 
