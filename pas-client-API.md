@@ -342,19 +342,21 @@ Specifying a DAC index, this command will return the artist playing on that DAC.
         uint64 device_id = 2;
     }
 
-// This is a send type.
-// A OneString is expected back.
-// Will combine all the device_id/one_strings together.
-message WhatDeviceCommand {
-	Type type = 1; 
-    uint64 device_id = 2;
-}The type must be set to 'NEXT_DEVICE'.
+## What is playing
 
-'device_id' is the DAC number. DACs are numbered from zero. See above for DAC indexes.
+Specifying a DAC index, this command will return the title of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhoDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHAT_DEVICE.
 
-This command will be replaced by the TWO_INTEGERS message (to be added shortly). In the meantime, you can use any of the preceding two integer messages (but set the type correctly).
+    message WhatDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
 
-If the queue is empty when this is issued, no harm is done.
- = 5;
-WHAT_DEVICE = 6;
-WHEN_DEVICE = 12;
+
+## When is playing
+
+Specifying a DAC index, this command will return the timecode of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhenDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHEN_DEVICE.
+
+    message WhenDeviceCommand {
+        Type type = 1; 
+        uint64 device_id = 2;
+    }
