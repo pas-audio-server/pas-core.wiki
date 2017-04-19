@@ -356,7 +356,25 @@ Specifying a DAC index, this command will return the title of the track playing 
 
 Specifying a DAC index, this command will return the timecode of the track playing on that DAC. Or, if the DAC isn't playing, it will return an empty string. The WhenDeviceCommand is given next, but can be replaced by a TWO_INTEGERS command provided that type is set to WHEN_DEVICE.
 
+If a track is playing, its current timecode will be returned in the form of hh:mm:ss.
+
     message WhenDeviceCommand {
         Type type = 1; 
         uint64 device_id = 2;
+    }
+
+# Miscellaneous data requests
+
+Each of the next two messages can be replaced with GenericPB as they only thing relevant is the message type.
+
+TrackCountQuery returns the total number of tracks that pas knows about. Type must be set to TRACK_COUNT. A OneInteger message is returned.
+
+    message TrackCountQuery {
+        Type type = 1; 
+    }
+
+ArtistCountQuery returns the total number of "artists" that pas knows about. This value comes from the audio file metadata so its quality may not be high. Type must be set to ARTIST_COUNT. A OneInteger message is returned.
+
+    message ArtistCountQuery {
+        Type type = 1; 
     }
