@@ -395,3 +395,4 @@ The returned rows are maps which will have the following tags:
 
 The size of the array tells you how many working DACs you have. There will be that many rows.
 
+# A nearly generic universal MySQL select
