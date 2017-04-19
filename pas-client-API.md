@@ -185,7 +185,7 @@ Here is complete code receiving this message (from the *curses* client):
 
     SelectResult sr;
     if (!sr.ParseFromString(s)) {
-        throw string("dacinfocomment parsefromstring failed");
+        throw string("dacinfocommand parsefromstring failed");
     }
     for (int i = 0; i < sr.row_size(); i++) {
         Row r = sr.row(i);
@@ -378,3 +378,20 @@ ArtistCountQuery returns the total number of "artists" that pas knows about. Thi
     message ArtistCountQuery {
         Type type = 1; 
     }
+
+# DAC Info
+
+To find out the name, type and index of all initialized DACs, issue this command. It returns a SelectResult (described above, in fact the source code to the pas handler is given above). The type must be DAC_INFO_COMMAND.
+
+There is no dedicated message specified for this command. Simply use a OneInteger (setting the device correctly).
+
+The returned rows are maps which will have the following tags:
+
+    "index"   This is the DAC number. These may not be consecutive.
+    "name"    A string describing the DAC (such as a product name).
+    "who"     Identical to the Who command.
+    "what"    Identical to the What command.
+    "when"    Identical to the When command.
+
+The size of the array tells you how many working DACs you have. There will be that many rows.
+
