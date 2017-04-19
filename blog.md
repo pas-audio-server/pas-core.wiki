@@ -1,3 +1,7 @@
+### 4/18/17
+
+**Documentation** see the [[pas client API]].
+
 ### 4/17/17
 
 Number 4 below was fun to work on. I realized that a first pass through the file system would catalog file sizes. Only those with the same file size be checksummed as checksumming takes a long time.
