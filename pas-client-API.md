@@ -196,9 +196,12 @@ Here is complete code receiving this message (from the *curses* client):
         waddstr(bottom_window, results[string("when")].c_str());
     }
 
-# An unknown message type
+# Message errors
 
-If you send garbage to pas, it should respond with a GenericPB with type set to UNKNOWN_MESSAGE.
+If you send garbage to pas, or request something awful (for example, you send a message to a device that is disabled)
+pas will respond with a OneInteger with type set to ERROR_MESSAGE. The value field will contain a more specific error message. 
+
+Documentation for these more specific errors will be forthcoming. For now, consult protos/commands.proto
 
 # DAC indexing
 
