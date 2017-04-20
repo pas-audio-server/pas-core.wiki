@@ -198,10 +198,19 @@ Here is complete code receiving this message (from the *curses* client):
 
 # Message errors
 
-If you send garbage to pas, or request something awful (for example, you send a message to a device that is disabled)
-pas will respond with a OneInteger with type set to ERROR_MESSAGE. The value field will contain a more specific error message. 
+If you send garbage to pas, or request something awful (for example, you send a message to a device that is disabled) pas will respond with a OneInteger with type set to ERROR_MESSAGE. The value field will contain a more specific error message. 
 
-Documentation for these more specific errors will be forthcoming. For now, consult protos/commands.proto
+These are the "specific error codes" currently defined:
+
+    UNKNOWN_MESSAGE = 0;
+    INVALID_DEVICE = 1;
+    INTERNAL_ERROR = 2;
+
+UNKNOWN_MESSAGE indicates you sent a message whose 'type' didn't make sense.
+
+INVALID_DEVICE indicates you asked to poke a DAC that isn't present.
+
+INTERNAL_ERROR hides a wealth of sins. Not so specific eh? Bottom line: if you get a lot of these, please tell us and send us a passlog.txt from /tmp.
 
 # DAC indexing
 
