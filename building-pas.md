@@ -4,7 +4,7 @@ This being Linux, building from source seems unavoidable. Sigh.
 
 `apt-get install git`
 
-1. Close the repository.
+1. Clone the repository.
 
 `git clone https://github.com/pkivolowitz/pas.git`
 
@@ -20,9 +20,11 @@ Ubuntu comes with protoc2. You need protoc3.
 
 One way to resolve this is by removing protoc2.
 
-You'll need to download a cpp and an ARCH archive for proto3. When you get the missing this and that, recursively copy the src includes over to where you put the includes for proto.
+You may need to compile proto3 from source - especially if you want ARM.
 
-This entirely sucks and is so typical of Linux.
+Follow directions here:
+
+`https://github.com/google/protobuf/blob/master/src/README.md`
 
 4. Get go.
 
@@ -50,39 +52,17 @@ This entirely sucks and is so typical of Linux.
 
 `apt-get install libavformat-dev`
 
-10. Seriously reconsider why anyone would develop on Linux.
 
-11. Just try to find the right version of libprotodev. I dare you.
-
-12. Give up on installing proto3 manually - just compile it from source.
-
-Follow directions here:
-
-`https://github.com/google/protobuf/blob/master/src/README.md`
-
-13. Have dinner. It takes forever to build proto3 from source.
-
-Wait. You can't leave your terminal. Have dinner at your terminal.
-
-14. Go out for drinks. It takes forever to build proto3 from source.
-
-Wait. You can't leave your terminal. Have drinks at your terminal.
-
-15. **Really** seriously reconsider why anyone develops on Linux.
-
-There are warnings thrown by the build. I deduct 10 percent of my student's grades for even one warning.
-
-16. Mate with an elephant. Wait for the result to gestate. Eighteen months, is it?
-
-17. Oh for fuck's sake.
-
-18. Sweet Jesus thank you. Rebuild pas proto commands with:
+10. Rebuild pas proto commands with (rom the pas root directory):
 
 `protoc -I=protos --cpp_out=protos/cpp --go_out=protos/go protos/commands.proto`
 
-19. The pas server finally build. Try the command-line client.
+11. The pas server finally builds. Try the command-line client. It ought to build as well.
 
-20. Edit server/db_component.cpp to set the IP address of your mysql server. This is needed only if you're not running the server on the same machine as the mysql server.
+12. Edit server/db_component.cpp to set the IP address of your mysql server.
+
+13. Create the MySQL schema.
+
 
 21. Run
 
