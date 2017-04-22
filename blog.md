@@ -1,3 +1,15 @@
+### 4/21/17
+
+Lozord is making progress.
+
+I've written a stub emulator of pas for use by web server and client writers.
+
+*BUT - we are shifting over to a github organizational structure. The organization is:
+
+[pas-audio-server](https://github.com/pas-audio-server)
+
+This repository will be phased out.
+
 ### 4/19/17
 
 **Documentation** 
