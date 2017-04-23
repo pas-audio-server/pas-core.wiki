@@ -1,3 +1,27 @@
+### 4/23/17
+
+Massive changes in the last two days. The original pas repo has become an organization pas-audio-server. We've begun splitting up the original repo into parts, as afforded by the shift to an organization. I made an effort to set up a pas-audio-server github io web site. Everyone claims it's easy. They must have access to a memo I didn't get.
+
+Among the changes in the last few days:
+*   DACs are now found automatically with a best effort provided to figure out a nice human readable name. This made it easy to test the server locally on the Linux VM I'm typing in right now. The audio device is the MacBook's native audio.
+*   The curses client now has a help window (accessible via ^H).
+*   The curses client is now wide-character character. Wide characters now render as blanks. Woot!
+*   Found and fixed a lovely concurrency bug. It took a while to feel confident it existing but once repeatable it took only minutes to find. Changing the order of two statements provided the fix (a sem_post and an unlock). I love concurrent programming (seriously, I do).
+*   Command line options on both clients permit targeting servers on different machines - this should have worked from the start, of course. It was nice to verify it worked.
+*   A minimal server emulator allows a developer of clients (including web servers interposing themselves between web clients and the pas-core) to test without having to set up a running pas-core.
+*   Found and fixed a communications incompatibility between 32 and 64 bit machines. I forgot that size_t changes size on 64 bit machines.
+
+All-in-all, among the most fun I've had were tracking down and fixing the cool bugs such as the concurrency bug. Give me MORE bugs! 👍
+
+Lozord is making good progress on a web server to interpose itself between web-based clients and the pas server (pas-core). He's writing in *go* which is very cool in-and-of-itself! GO LOZORD!
+ 
+Things we're thinking about for someday:
+*   Audio effects as audio packets are written to pulseaudio. An obvious one is volume (so it can be controlled remotely).
+*   A refactoring of audio sourcing to permit Internet Radio to work alongside ffmpeg.
+*   A refactoring of audio sinking to permit output of RTSP-based streams.
+
+Implementing the last two along with what pas can already do would position pas as a contender for the most powerful audio server anywhere.
+
 ### 4/21/17
 
 Lozord is making progress.
