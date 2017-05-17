@@ -4,6 +4,8 @@ pas is being developed on an [odroid-XU4](http://www.hardkernel.com/main/product
 
 ![odroid UX4](http://www.hardkernel.com/main/_Files/prdt/2016/201606/G143452239825-1.jpg)
 
+pas runs nicely on the <a href="http://www.friendlyarm.com/index.php?route=product/product&product_id=180">NanoPi NEO 2</a>, a $15 computer.
+
 pas is being developed with an [audioengine D3](http://audioengineusa.com/Store/D3-24-Bit-DAC) DAC.
 
 ![D3](http://audioengineusa.com/core/media/media.nl?id=4184&c=1170289&h=6f1c26a61660f0112f96)
